@@ -9,6 +9,15 @@ set $menu wofi --show drun
 
 output * bg $HOME/Pictures/dark-forest.jpg fill
 
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
+
+for_window [app_id="matrix-screensaver"] fullscreen enable
+for_window [app_id="org.gnome.Calculator"] floating enable
+for_window [app_id="xdg-desktop-portal-gtk"] floating enable
+for_window [app_id="mpv"] floating enable
+for_window [app_id="rencal"] floating enable
+for_window [app_id="org.pulseaudio.pavucontrol"] floating enable, resize set 800 600, move position center
+
 # Configure primary 4K monitor
 # Run this command in a terminal to get all information: swaymsg -t get_outputs
 #output DP-2 mode 1920x1080@99.930Hz scale 1.0
@@ -19,11 +28,14 @@ output * bg $HOME/Pictures/dark-forest.jpg fill
 ### Idle Configuration
 # -------------------------
 # This manages automatic screen locking and power-off behavior
-#exec swayidle -w \
-#    timeout 300 'swaylock -f -c 000000' \
-#    timeout 600 'swaymsg "output * power off"' \ # Turn off displays after 10 minutes
-#    resume 'swaymsg "output * power on"' \       # Restore display on activity
-#    before-sleep 'swaylock -f -c 000000'        # Lock before suspend
+exec swayidle -w \
+    timeout 300 'alacritty --class matrix-screensaver -e unimatrix -s 96' \
+    timeout 600 'swaylock' \
+    timeout 900 'swaymsg "output * power off"' \
+    resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock'
+
+bindsym $mod+Shift+m exec alacritty --class matrix-screensaver -e unimatrix -s 96
 
 ### Input configuration
 # -------------------------
@@ -235,19 +247,3 @@ bar {
 #         urgent_workspace   $base  $red      $crust
 #     }
 # }
-#
-
-# ### Window Colors – Chameleon Grove Green Palette
-# # -------------------------
-# # Active window
-# client.focused #57886C #334d3f #FFFFFF #57886C #334d3f
-# # Inactive window
-# client.focused_inactive #334d3f #1a2a22 #CCCCCC #445c4e #1a2a22
-# # Visible but unfocused
-# client.unfocused #2a3b33 #1a2a22 #AAAAAA #3b5b4c #1a2a22
-# # Urgent window
-# client.urgent #78bfa1 #445c4e #FFFFFF #78bfa1 #334d3f
-# # Split container placeholders
-# client.placeholder #445c4e #1a2a22 #AAAAAA #445c4e #1a2a22
-# # Background / special tagged windows
-# client.background #1a2a22 #1a2a22 #888888 #1a2a22 #1a2a22

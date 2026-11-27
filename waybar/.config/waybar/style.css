@@ -73,14 +73,6 @@ window#waybar {
     background-color: #1e1e2e;
 }
 
-#mpris.playing {
-    color: #a6e3a1;
-}
-
-#mpris.paused {
-    color: #9399b2;
-}
-
 #custom-sep {
     padding: 0px;
     color: #585b70;
@@ -136,6 +128,7 @@ window#waybar.empty #window {
     margin: 4px 3px;
     color: @pink;
     transition: all 0.2s ease-in-out;
+    min-width: 260px;
 }
 
 /* Playing State */

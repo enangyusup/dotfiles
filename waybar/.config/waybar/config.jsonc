@@ -14,7 +14,7 @@
     ],
     "modules-center": [],
     "modules-right": [
-        "mpd",
+        "custom/mpd",
         "cpu",
         "memory",
         "pulseaudio",
@@ -42,10 +42,21 @@
         "on-scroll-up": "mpc volume +5",
         "on-scroll-down": "mpc volume -5"
     },
+    "custom/mpd": {
+        "max-length": 30,
+        "format": "  {}",
+        "exec": "~/.config/waybar/scripts/mpd_scroll.sh",
+        "on-click": "mpc toggle",
+        "on-click-right": "mpc next",
+        "on-click-middle": "mpc prev",
+        "on-scroll-up": "mpc volume +5",
+        "on-scroll-down": "mpc volume -5"
+    },
     "sway/workspaces": {
         "disable-scroll": false,
         "all-outputs": false,
         "format": "{name}",
+        "cursor": true,
         "persistent-workspaces": {
             "1": [],
             "2": [],
@@ -77,7 +88,9 @@
             "mode-mon-col": 1,
             "on-scroll": 1,
         },
-        "tooltip-format": "<span color='#cdd6f4' font='Lexend 16'><tt><small>{calendar}</small></tt></span>",
+        "tooltip-format": "<span color='#cdd6f4' font='Lexend 12'><tt><small>{calendar}</small></tt></span>",
+        "cursor": true,
+        "on-click-release": "pkill -x rencal || rencal",
     },
     "cpu": {
         "format": " {usage}%",
@@ -94,7 +107,8 @@
             "headphone": "",
             "default": [" ", " ", " "],
         },
-        "on-click": "pavucontrol",
+        "cursor": true,
+        "on-click-release": "pkill -x pavucontrol || pavucontrol",
     },
     "custom/sep": {
         "format": "|",
@@ -102,7 +116,7 @@
     },
     "custom/power": {
         "tooltip": false,
-        "on-click": "wlogout -p layer-shell &",
+        "on-click": "wlogout -b 4 -p layer-shell &",
         "format": "⏻",
     },
     "custom/notification": {

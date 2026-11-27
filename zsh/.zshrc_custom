@@ -1,0 +1,10 @@
+mp4_to_mp3() {
+    ffmpeg -n -ss 00:00:05 -i "$1" -i "$1" \
+    -map 1:a -map 0:v:0 -frames:v:0 1 \
+    -c:a libmp3lame -q:a 2 \
+    -c:v:0 mjpeg -disposition:v:0 attached_pic \
+    -id3v2_version 3 \
+    $2
+    echo "$1! converted"
+}
+
