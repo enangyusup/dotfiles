@@ -5,7 +5,7 @@ font-thicken = true
 
 # Theme & Appearance
 theme = Catppuccin Mocha
-background-opacity = 0.9
+# background-opacity = 0.9
 background-blur-radius = 20
 window-padding-x = 5
 window-padding-y = 5

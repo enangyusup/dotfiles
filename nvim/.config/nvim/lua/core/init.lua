@@ -24,3 +24,8 @@ require("lazy").setup("plugins", {
         },
     }
 })
+
+local venv = vim.fn.getcwd() .. "/.venv/bin/python"
+if vim.fn.filereadable(venv) == 1 then
+    vim.g.python3_host_prog = venv
+end

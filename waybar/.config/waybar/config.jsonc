@@ -21,6 +21,8 @@
         "clock",
         "clock#simpleclock",
         "tray",
+        "network",
+        "sway/language",
         "custom/notification",
         "custom/power",
     ],
@@ -51,6 +53,12 @@
         "on-click-middle": "mpc prev",
         "on-scroll-up": "mpc volume +5",
         "on-scroll-down": "mpc volume -5"
+    },
+    "sway/language": {
+        "format": "  {short}",
+        "tooltip-format": "{long}",
+        "hide-single-layout": false,
+        "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
     },
     "sway/workspaces": {
         "disable-scroll": false,
@@ -87,6 +95,10 @@
             "mode": "month",
             "mode-mon-col": 1,
             "on-scroll": 1,
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
         },
         "tooltip-format": "<span color='#cdd6f4' font='Lexend 12'><tt><small>{calendar}</small></tt></span>",
         "cursor": true,
@@ -131,5 +143,14 @@
         "on-click": "sleep 0.1 && swaync-client -t -sw",
         "return-type": "json",
         "tooltip": false,
+    },
+    "network": {
+        "interval": 1,
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "",
+        "format-disconnected": "⦸",
+        "format-icons": ["  ", "  ", "  ", "  ", "  "],
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
+        // "exec": "~/.config/waybar/scripts/network_traffic.sh eno2",
     },
 }

@@ -1,9 +1,9 @@
-image=/home/enang/Pictures/dark-forest.jpg
+image=/home/enang/Pictures/wallpapers/foggy-city.jpg
 
 clock
 indicator
 font=JetBrainsMono Nerd Font
-timestr=%I:%M %p
+timestr=%H:%M:%S
 datestr=%Y-%m-%d
 
 color=1e1e2e

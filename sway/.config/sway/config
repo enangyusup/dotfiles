@@ -7,12 +7,15 @@ set $right l
 set $term ghostty
 set $menu wofi --show drun
 
-output * bg $HOME/Pictures/dark-forest.jpg fill
+# output * bg $HOME/Pictures/wallpapers/catpuccin-astronaut-hd.jpg fill
+output * bg "$(find ~/Pictures/wallpapers/walls-catppuccin-mocha/ -type f | shuf -n 1)" fill
+
 
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
 for_window [app_id="matrix-screensaver"] fullscreen enable
 for_window [app_id="org.gnome.Calculator"] floating enable
+for_window [app_id="org.gnome.Loupe"] floating enable
 for_window [app_id="xdg-desktop-portal-gtk"] floating enable
 for_window [app_id="mpv"] floating enable
 for_window [app_id="rencal"] floating enable
@@ -41,10 +44,14 @@ bindsym $mod+Shift+m exec alacritty --class matrix-screensaver -e unimatrix -s 9
 # -------------------------
 # Basic keyboard layout for all devices
 input * {
-    xkb_layout "us"
-    xkb_variant "altgr-intl"
-    xkb_model "pc101"
+    xkb_layout "us, ara"
+    # xkb_variant "altgr-intl"
+    # xkb_model "pc101"
+    xkb_options "grp:alt_shift_toggle"
 }
+
+# change keyboard layout
+# bindsym $mod+Alt+space input type:keyboard xkb_switch_layout next
 
 ### Keybindings
 # -------------------------
@@ -64,14 +71,13 @@ bindsym $mod+q kill
 bindsym $mod+d exec $menu
 
 #  Screenshot tool with grim and slurp
-bindsym $mod+Print exec grim -g "$(slurp)" "$(xdg-user-dir PICTURES)/$(date +'%Y-%m-%d-%H%M%S_grim.png')"
+# bindsym $mod+Print exec grim -g "$(slurp)" "$(xdg-user-dir PICTURES)/$(date +'%Y-%m-%d-%H%M%S_grim.png')"
 
 # Pressing "Print" creates a screenshot of the currently selected workplace
 # Pressing SUPER + Print lets the user select an area for capturing
 
 # Alternative Screenshot tool (Flameshot)
-#bindsym $mod+Print exec flatpak run org.flameshot.Flameshot gui
-
+bindsym $mod+Print exec flatpak run org.flameshot.Flameshot gui
 
 # Drag/resize floating windows with mouse
 floating_modifier $mod normal
@@ -85,11 +91,24 @@ bindsym $mod+Shift+s exec swaylock
 # Exit Sway with confirmation
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -B 'Yes, exit sway' 'swaymsg exit'
 
-# Audio Control
-bindsym $mod+equal exec wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
-bindsym $mod+minus exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
-bindsym $mod+m exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-bindsym XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+#swayosd
+exec swayosd-server
+bindsym $mod+equal exec swayosd-client --output-volume raise
+bindsym $mod+minus exec swayosd-client --output-volume lower
+bindsym $mod+m exec swayosd-client --output-volume mute-toggle
+bindsym $mod+Alt+space exec swayosd-client --playerctl play-pause
+bindsym $mod+Alt+Right exec swayosd-client --playerctl next
+bindsym $mod+Alt+Left exec swayosd-client --playerctl prev
+
+bindsym XF86AudioRaiseVolume exec swayosd-client --output-volume raise
+bindsym XF86AudioLowerVolume exec swayosd-client --output-volume lower
+bindsym XF86AudioMute exec swayosd-client --output-volume mute-toggle
+bindsym XF86AudioMicMute exec swayosd-client --input-volume mute-toggle
+
+bindsym XF86AudioPlay exec swayosd-client --playerctl play-pause
+bindsym XF86AudioNext exec swayosd-client --playerctl next
+bindsym XF86AudioPrev exec swayosd-client --playerctl prev
+
 
 # -------------------------
 # Focus movement

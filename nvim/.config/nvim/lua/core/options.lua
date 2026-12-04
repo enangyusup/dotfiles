@@ -113,5 +113,5 @@ for _, plugin in pairs(disabled_built_ins) do
 end
 
 if g.neovide then
-    vim.o.guifont = "JetBrains Mono:h10"
+    vim.o.guifont = "JetBrainsMono Nerd Font:h10"
 end
