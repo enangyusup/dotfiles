@@ -2,7 +2,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     border: none;
     border-radius: 0;
@@ -66,6 +66,8 @@ window#waybar {
 #tray,
 #memory,
 #network,
+#battery,
+#language,
 #window
 {
     padding: 0.3rem 0.6rem;
@@ -176,6 +178,18 @@ window#waybar.empty #window {
 #network.disconnected {
   color: #f38ba8;
   background-color: #313244;
+}
+
+#battery {
+  color: @rosewater;
+}
+
+#battery.warning {
+  color: #f9e2af;
+}
+
+#battery.critical {
+  color: #f38ba8;
 }
 
 tooltip {

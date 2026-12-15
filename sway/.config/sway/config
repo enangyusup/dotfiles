@@ -8,8 +8,7 @@ set $term ghostty
 set $menu wofi --show drun
 
 # output * bg $HOME/Pictures/wallpapers/catpuccin-astronaut-hd.jpg fill
-output * bg "$(find ~/Pictures/wallpapers/walls-catppuccin-mocha/ -type f | shuf -n 1)" fill
-
+output * bg "$(find ~/Pictures/wallpapers -type f | shuf -n 1)" fill
 
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 
@@ -41,6 +40,12 @@ exec swayidle -w \
 bindsym $mod+Shift+m exec alacritty --class matrix-screensaver -e unimatrix -s 96
 
 ### Input configuration
+# -------------------------
+# touchpad
+input type:touchpad {
+    tap enabled
+}
+
 # -------------------------
 # Basic keyboard layout for all devices
 input * {
@@ -211,7 +216,7 @@ include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "
 ### Theme & Fonts
 # -------------------------
 # Window title font
-font pango:Noto Sans Mono 9
+font pango:Noto Sans Mono 10
 default_border none
 default_floating_border none
 hide_edge_borders both

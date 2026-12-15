@@ -1,0 +1,50 @@
+@import "mocha.css";
+
+* {
+    background-image: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: @base;
+}
+
+button {
+    border-radius: 16px;
+    border-color: @surface0;
+    text-decoration-color: @text;
+    color: @text;
+    background-color: @mantle;
+    border-style: solid;
+    border-width: 2px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    margin: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:focus, button:active, button:hover {
+    background-color: @mauve;
+    border-color: @lavender;
+    color: @crust;
+    outline-style: none;
+}
+
+#logout {
+    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
+}
+
+#shutdown {
+    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
+}
+

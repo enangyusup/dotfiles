@@ -13,8 +13,8 @@ export ZSH="$HOME/.oh-my-zsh"
 export PATH=$PATH:~/.cargo/bin/
 export PATH=$PATH:~/.local/bin/
 
-# ZSH_THEME="steeef"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME="steeef"
+# ZSH_THEME="powerlevel10k/powerlevel10k"
 
 plugins=(git virtualenv docker docker-compose)
 
@@ -22,6 +22,7 @@ source $ZSH/oh-my-zsh.sh
 export LANG=en_US.UTF-8
 
 #alias
+alias vim="nvim"
 alias zshconfig="nvim ~/.zshrc"
 alias yd-mp4="yt-dlp -S res,ext:mp4:m4a --recode mp4"
 alias yd-mp3="yt-dlp -x --audio-format mp3 --embed-thumbnail --add-metadata --audio-quality 128K"

@@ -14,18 +14,29 @@
     ],
     "modules-center": [],
     "modules-right": [
-        "custom/mpd",
+        "mpd",
         "cpu",
         "memory",
         "pulseaudio",
         "clock",
         "clock#simpleclock",
+        "battery",
         "tray",
         "network",
         "sway/language",
         "custom/notification",
-        "custom/power",
+        "custom/power"
     ],
+    "battery": {
+        "bat": "BAT1",      // Match your exact folder name, or delete this line
+        "adapter": "ACAD",  // Match your exact adapter name, or delete this line
+        "bat-compatibility": true,
+        "format": "{icon} {capacity}%",
+        "format-charging": " {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-not-charging": " {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
     "mpd": {
         "format": "{stateIcon} {artist} - {title}",
         "format-disconnected": "Disconnected ",
@@ -147,7 +158,7 @@
     "network": {
         "interval": 1,
         "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "",
+        "format-ethernet": "🖧",
         "format-disconnected": "⦸",
         "format-icons": ["  ", "  ", "  ", "  ", "  "],
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}\n↓ {bandwidthDownBytes}  ↑ {bandwidthUpBytes}",
